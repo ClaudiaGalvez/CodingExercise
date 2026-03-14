@@ -1,10 +1,10 @@
 # CODING EXERCISES
 Coding Exercises for TE-MPE-CB
 
-#Coding Exercise 1
+# Coding Exercise 1
 Small Java function that finds duplicated elements in a Stream while keeping the order of their first appearance.
 
-##Example
+## Example
 Input:
 ["b","a","c","c","e","a","c","d","c","d"]
 Output:
