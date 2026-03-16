@@ -1,5 +1,5 @@
 # CODING EXERCISES
-Coding Exercises for TE-MPE-CB
+Coding Exercises for TE-MPE-CB-2026-16-GRAE
 
 # Coding Exercise 1
 Small Java function that finds duplicated elements in a Stream while keeping the order of their first appearance.
@@ -22,5 +22,20 @@ Space complexity:
 O(n)
 Where `n` is the number of elements in the input stream.
 
-## Requirements
+# Coding Exercise 2
+
+## Memory Constraints Consideration
+In the first implementation, the input stream is assumed to fit entirely in memory.
+Because of that, the algorithm stores the occurrences of each element in a Map and processes the data in memory.
+
+However, in the second scenario the stream may contain an unbounded number of elements and the environment is memory constrained.
+This means we cannot store all unique elements in memory.
+
+To handle this situation, the implementation processes the stream incrementally and stores the occurrences on disk instead of keeping everything in memory.
+This allows the algorithm to handle very large or infinite streams while keeping memory usage low.
+
+This approach trades memory efficiency for disk access, which is slower but enables the system to scale beyond available RAM.
+
+
+# Requirements
 - Java 17+
