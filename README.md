@@ -52,6 +52,7 @@ In a real-world project, I would use:
 Both implementations are included in `Main.java`:
 - Stage 1: in-memory solution (`DuplicateFinder`)
 - Stage 2: memory-constrained solution (`DuplicateFinderOptimized`)
+
 To run a specific version, simply comment/uncomment the corresponding section in `Main.java`.
 
 ## How to Run (bash)
