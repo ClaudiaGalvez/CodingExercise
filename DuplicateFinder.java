@@ -4,6 +4,8 @@ import java.util.stream.*;
 
 public class DuplicateFinder{
 
+	private static final boolean useOptimized = false;
+	
 	public  static <T extends Serializable> Stream<T> findDuplicates(Stream<T> stream){
 		
 		List<T> items = stream.toList();
@@ -27,12 +29,4 @@ public class DuplicateFinder{
 		return result.stream();
 	}
 
-	public static void main(String[] args){
-
-	//Test case 1
-	Stream<String> input1 = Stream.of("b","a","c","c","e","a","c","d","c","d");
-	
-	System.out.println("Test 1 result:");
-	System.out.println(findDuplicates(input1).toList());
-	}
 }

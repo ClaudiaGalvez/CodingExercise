@@ -4,6 +4,8 @@ import java.util.stream.Stream;
 
 public class DuplicateFinderOptimized {
 
+	private static final boolean useOptimized = true;
+	
 	public static <T extends Serializable> Stream<T> findDuplicates(Stream<T> stream) {
 
 		File file = new File("count.txt");
@@ -11,8 +13,9 @@ public class DuplicateFinderOptimized {
 		return stream.filter ( item -> {
 		try{
 			int count = 0;
+			
 			//read the  file to check how many times this element
-			//has already appeared in previous entries
+			//has alredy appeared in previous entries
 			if(file.exists()){
 				BufferedReader reader = new BufferedReader(new FileReader(file));
 				String line;
@@ -23,7 +26,7 @@ public class DuplicateFinderOptimized {
 				}
 				reader.close();
 			}
-			//Store the current appearance of the element in the file
+			//Store the current appearance of the element in the file 
 			BufferedWriter writer = new BufferedWriter(new FileWriter(file,true));
 			writer.write(item.toString());
 			writer.newLine();
@@ -40,20 +43,4 @@ public class DuplicateFinderOptimized {
 		});
 	}
 
-	public static void main(String[] args){
-		
-		//Ensure the file starts empty before running the first test
-		File file = new File("count.txt");
-		if(file.exists()) file.delete();
-
-		System.out.println("Test case 1:");
-		Stream<String> input = Stream.of("b","a","c","c","e","a","c","d","c","d");
-		findDuplicates(input).forEach(System.out::println);
-
-		if(file.exists()) file.delete();
-	
-		System.out.println("\nTest case 2:");
-		Stream<String> input2 = Stream.of("x","y","x","x","z","y","w","w");
-		findDuplicates(input2).forEach(System.out::println);
-	}
 }
